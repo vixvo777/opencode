@@ -6,8 +6,11 @@ export function match(input: string, pattern: string, ignoreCase = process.platf
   let escaped = pattern
     .replaceAll("\\", "/")
     .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-    .replace(/\*/g, ".*")
-    .replace(/\?/g, ".")
+    .replace(/\*\*\/|\*|\?/g, (wildcard) => {
+      if (wildcard === "**/") return "(.*/)?"
+      if (wildcard === "*") return ".*"
+      return "."
+    })
 
   if (escaped.endsWith(" .*")) escaped = escaped.slice(0, -3) + "( .*)?"
 
